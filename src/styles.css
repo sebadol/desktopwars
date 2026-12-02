@@ -1,0 +1,383 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Deskfall: Windows 11 style desktop. Later blocks override the template defaults above. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-window: var(--window);
+  --color-titlebar: var(--titlebar);
+  --color-taskbar: var(--taskbar);
+  --color-p1: var(--p1);
+  --color-p2: var(--p2);
+  --color-p3: var(--p3);
+  --color-p4: var(--p4);
+  --color-p5: var(--p5);
+  --color-p6: var(--p6);
+  --color-p7: var(--p7);
+  --color-p8: var(--p8);
+  --color-folder: var(--folder);
+  --color-file: var(--file);
+  --color-zip: var(--zip);
+  --color-music: var(--music);
+  --color-exe: var(--exe);
+  --color-image: var(--image);
+  --color-danger: var(--danger);
+  --color-pu-boots: var(--pu-boots);
+  --color-pu-firewall: var(--pu-firewall);
+  --color-pu-overclock: var(--pu-overclock);
+  --color-pu-antivirus: var(--pu-antivirus);
+  --color-pu-undo: var(--pu-undo);
+  --color-w-red: var(--w-red);
+  --color-w-blue: var(--w-blue);
+  --color-w-green: var(--w-green);
+  --color-widget: var(--widget);
+  --color-window-edge: var(--window-edge);
+  --color-ic-folder-back: var(--ic-folder-back);
+  --color-mac-red: var(--mac-red);
+  --color-mac-yellow: var(--mac-yellow);
+  --color-mac-green: var(--mac-green);
+  --color-mac-select: var(--mac-select);
+  --shadow-window: 0 24px 54px oklch(0.15 0.05 270 / 0.3), 0 6px 16px oklch(0.15 0.05 270 / 0.18), 0 1px 3px oklch(0.15 0.05 270 / 0.16);
+  --shadow-flyout: 0 12px 32px oklch(0.15 0.05 270 / 0.28), 0 2px 8px oklch(0.15 0.05 270 / 0.16), 0 0 0 1px var(--window-edge);
+  --shadow-thumb: 0 1px 3px oklch(0.15 0.05 270 / 0.45);
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.5rem;
+  --ink: oklch(0.21 0.01 260);
+  --window: oklch(0.99 0.002 250);
+  --titlebar: oklch(0.955 0.006 250);
+  --taskbar: oklch(0.95 0.012 250 / 0.72);
+  --mica: oklch(0.955 0.014 275 / 0.8);
+  --window-edge: oklch(0.99 0.004 260 / 0.55);
+  --logo-hi: oklch(0.78 0.14 232);
+  --ic-shadow: oklch(0.15 0.05 270 / 0.35);
+  --ic-folder-back: oklch(0.74 0.15 75);
+  --ic-folder: oklch(0.83 0.155 85);
+  --ic-folder-hi: oklch(0.91 0.13 95);
+  --ic-paper: oklch(0.99 0.002 250);
+  --ic-paper-edge: oklch(0.8 0.008 250);
+  --ic-paper-fold: oklch(0.9 0.006 250);
+  --ic-line: oklch(0.72 0.01 250);
+  --ic-sky: oklch(0.74 0.12 235);
+  --ic-hill: oklch(0.64 0.15 150);
+  --ic-word-hi: oklch(0.72 0.14 245);
+  --ic-word: oklch(0.56 0.17 255);
+  --ic-word-dark: oklch(0.44 0.16 260);
+  --ic-pdf: oklch(0.58 0.22 27);
+  --ic-note: oklch(0.62 0.15 245);
+  --ic-zip: oklch(0.5 0.08 70);
+  --ic-bin-hi: oklch(0.985 0.004 240);
+  --ic-bin: oklch(0.9 0.014 240);
+  --ic-bin-edge: oklch(0.74 0.015 240);
+  --ic-palette: oklch(0.9 0.05 80);
+  --ic-term: oklch(0.22 0.02 270);
+  /* Mac program icons and the three window buttons. */
+  --ic-app-hi: oklch(0.78 0.12 250);
+  --ic-app: oklch(0.55 0.19 275);
+  --ic-finder-hi: oklch(0.82 0.1 225);
+  --ic-finder: oklch(0.6 0.16 250);
+  --ic-sketch-hi: oklch(0.9 0.1 85);
+  --ic-sketch: oklch(0.74 0.16 50);
+  --ic-trash-hi: oklch(0.97 0.004 250 / 0.9);
+  --ic-trash: oklch(0.84 0.01 250 / 0.75);
+  --mac-red: oklch(0.68 0.2 25);
+  --mac-yellow: oklch(0.84 0.16 85);
+  --mac-green: oklch(0.76 0.19 145);
+  --mac-select: oklch(0.55 0.19 258);
+  --wall-0: oklch(0.24 0.12 295);
+  --wall-1: oklch(0.45 0.19 262);
+  --wall-2: oklch(0.62 0.17 250);
+  --wall-3: oklch(0.78 0.11 235);
+  --p1: oklch(0.7 0.2 35);
+  --p2: oklch(0.88 0.18 105);
+  --p3: oklch(0.8 0.15 200);
+  --p4: oklch(0.72 0.21 330);
+  --p5: oklch(0.82 0.2 145);
+  --p6: oklch(0.72 0.17 290);
+  --p7: oklch(0.96 0.02 250);
+  --p8: oklch(0.78 0.16 65);
+  --folder: oklch(0.84 0.15 88);
+  --file: oklch(0.98 0.003 250);
+  --zip: oklch(0.76 0.12 65);
+  --music: oklch(0.66 0.2 345);
+  --exe: oklch(0.72 0.13 235);
+  --image: oklch(0.74 0.15 160);
+  --danger: oklch(0.58 0.22 27);
+  --glass: oklch(0.9 0.05 230 / 0.75);
+  --boom: oklch(0.78 0.18 60);
+  /* Power-ups: one colour each, on the icon, on the fighter and in the status list. */
+  --pu-boots: oklch(0.8 0.17 150);
+  --pu-firewall: oklch(0.78 0.14 215);
+  --pu-overclock: oklch(0.86 0.17 90);
+  --pu-antivirus: oklch(0.72 0.19 20);
+  --pu-undo: oklch(0.74 0.18 305);
+  --w-red: oklch(0.58 0.22 27);
+  --w-blue: oklch(0.5 0.19 260);
+  --w-green: oklch(0.55 0.16 150);
+  /* Hammer, sword, bow and arrow. */
+  --wp-steel: oklch(0.27 0.012 260);
+  --wp-steel-hi: oklch(0.66 0.012 260);
+  --wp-gold: oklch(0.86 0.16 95);
+  --wp-blade: oklch(0.82 0.09 235);
+  --wp-blade-hi: oklch(0.94 0.04 235);
+  --wp-guard: oklch(0.75 0.15 65);
+  --wp-wood: oklch(0.63 0.12 55);
+  --wp-wood-dark: oklch(0.4 0.08 45);
+  --widget: oklch(0.17 0.03 290 / 0.8);
+  /* The games in the Games folder: felt, table, cards, tiles, and seven block colours. */
+  --gm-felt: oklch(0.47 0.11 155);
+  --gm-table: oklch(0.24 0.05 270);
+  --gm-card: oklch(0.99 0.003 250);
+  --gm-back: oklch(0.5 0.17 255);
+  --gm-red: oklch(0.6 0.22 25);
+  --gm-dark: oklch(0.22 0.02 265);
+  --gm-tile: oklch(0.72 0.03 250);
+  --gm-open: oklch(0.93 0.01 250);
+  --gm-metal: oklch(0.78 0.02 250);
+  --gm-glow: oklch(0.87 0.17 95);
+  --gm-text: oklch(0.96 0.01 250);
+  --gm-c1: oklch(0.78 0.13 210);
+  --gm-c2: oklch(0.6 0.19 260);
+  --gm-c3: oklch(0.75 0.17 60);
+  --gm-c4: oklch(0.7 0.18 150);
+  --gm-c5: oklch(0.62 0.2 305);
+  --gm-c6: oklch(0.55 0.14 200);
+  --gm-c7: oklch(0.64 0.22 20);
+  --background: var(--window);
+  --foreground: var(--ink);
+  --card: var(--window);
+  --card-foreground: var(--ink);
+  --popover: var(--window);
+  --popover-foreground: var(--ink);
+  --primary: oklch(0.5 0.17 255);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.006 250);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.94 0.006 250);
+  --muted-foreground: oklch(0.45 0.015 260);
+  --accent: oklch(0.92 0.03 250);
+  --accent-foreground: var(--ink);
+  --border: oklch(0.87 0.008 250);
+  --input: oklch(0.8 0.01 250);
+  --ring: oklch(0.5 0.17 255);
+}
+
+@utility win-wallpaper {
+  background-color: var(--wall-0);
+  background-image:
+    radial-gradient(ellipse 34% 62% at 40% 104%, var(--wall-1) 0%, transparent 70%),
+    radial-gradient(ellipse 34% 62% at 60% 104%, var(--wall-1) 0%, transparent 70%),
+    radial-gradient(ellipse 26% 78% at 50% 100%, var(--wall-2) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 55% at 28% 100%, var(--wall-2) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 72% 100%, var(--wall-2) 0%, transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 110%, var(--wall-3) 0%, transparent 75%);
+}
+
+@keyframes win-shake {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -4px 1px; }
+  75% { translate: 4px -1px; }
+}
+/* A window about to close or drop under a fighter. */
+@utility win-shake {
+  animation: win-shake 0.1s linear infinite;
+}
+
+@utility acrylic {
+  background-color: var(--taskbar);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+
+/* Window material: the wallpaper shows through, blurred and tinted. */
+@utility mica {
+  background-color: var(--mica);
+  backdrop-filter: blur(40px) saturate(1.4);
+}
+
+/* Desktop icon labels: white text that stays readable on any wallpaper. */
+@utility label-shadow {
+  text-shadow:
+    0 1px 2px oklch(0 0 0 / 0.85),
+    0 0 4px oklch(0 0 0 / 0.55);
+}
+
+/*
+ * Two desktop styles. A screen carries skin-mac or skin-win (fonts, window material); a single
+ * item carries os-mac or os-win, the system it came from, wherever it lies.
+ */
+.skin-win {
+  font-family: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, sans-serif;
+}
+.skin-mac {
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --mica: oklch(0.96 0.004 260 / 0.82);
+  --taskbar: oklch(0.97 0.004 260 / 0.55);
+  --window-edge: oklch(0.99 0.002 260 / 0.7);
+}
+.os-win {
+  --ic-folder-back: oklch(0.74 0.15 75);
+  --ic-folder: oklch(0.83 0.155 85);
+  --ic-folder-hi: oklch(0.91 0.13 95);
+}
+.os-mac {
+  --ic-folder-back: oklch(0.6 0.13 245);
+  --ic-folder: oklch(0.72 0.13 238);
+  --ic-folder-hi: oklch(0.84 0.09 232);
+}

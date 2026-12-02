@@ -1,0 +1,123 @@
+# Roadmap — Deskfall
+
+- [x] Version 2: Windows 11 look, destructible items, folders, throwing, Paint weapons, Notepad (tests and two-window match pass)
+- [x] AR extension, phase 0: read-only architecture assessment (report delivered, no changes)
+- Fighting system v2 (attack styles document), one step per user message:
+  - [x] Step 1: moves.ts + fighter state refactor; current punch ported as one move, game plays the same, tests pass
+  - [ ] Step 2: pose/keyframe animation + elbows and knees (waits on user)
+  - [ ] Step 3: ground combo + dash punch (waits on user)
+  - [ ] Step 4: charged smash (waits on user)
+  - [ ] Step 5: air moves (waits on user)
+  - [ ] Step 6: weapon swings + game feel (waits on user)
+- Desktop based on the uploaded Windows 11 sample image:
+  - [x] Wallpaper: night sky, blue bloom, green hill
+  - [x] Taskbar details: weather at the left, language and tray icons at the right
+  - [x] Icon columns at both sides (moves platforms; keep the match playable)
+  - [x] Top info panels (clock, system, disks) as standable, breakable items
+- [x] Answer: how to connect to iPhone ARKit to see the AR environment (answered in chat)
+- Drawn objects (Paint) get collision and mechanics:
+  - [x] A drawing that looks round can roll (pushed by a fighter, or after a throw)
+  - [x] A dense, heavy-looking drawing weighs down the window it rests on
+  - [x] An exported drawing always lands on a window
+- [x] AR via a scannable QR code that opens a phone viewer for the room (iPhone and Android): first version, watching only (approved)
+- [x] Bug: folders and files cannot be opened by double-click; make every file type openable (folder, text, image, music, zip, program)
+- Phone view without a Lovable sign-in, with a choice of fighter:
+  - [x] Phone asks which fighter to control (or just watch); one phone, one fighter; a taken fighter cannot be picked
+  - [x] Touch buttons on the phone steer the chosen fighter
+  - [x] Public address with no sign-in: published at desktopwars.lovable.app (newer changes need the user to press Update)
+- [x] Drawings and Notepad objects are solid from the sides: they stop a running fighter; round drawings roll and letters get knocked along
+- Phone view as real AR (with Sebastian's phone screenshot as reference):
+  - [x] Opening the QR shows the whole field sideways first (screens plus the table areas beside them)
+  - [x] Fighters can leave the far left and far right of the desktops and stand on the table beside the laptops
+  - [x] With the camera on, the phone shows the real laptops with the fighters beside them on the table
+- Proper AR on the phone: the stickman appears on the real table next to the laptop, with no drawn overlay of the screens
+  - [x] Approach agreed: tracking squares, shown only while a phone camera is on
+  - [x] Laptops show three tracking squares while a phone camera is on
+  - [x] Phone finds the squares, draws no frames, and shows only fighters who left the screens, beside the laptop
+  - [ ] Tune size, shadow and table height from real phone photos (waits on user testing on a real phone)
+- Clean up the starting desktop:
+  - [x] Clock, System and Disks panels and their code removed
+  - [x] 8 icons per screen (Recycle Bin, Documents, Games, Music, Projects, plan.txt, poster.png, todo.txt; two in the outer right column); other files moved into folders and openable
+  - [x] Only README.txt open at the start
+  - [x] Spawn, crossing the seam and the route to the table and back verified by tests
+- Real Windows 11 look instead of cartoony (reference icon screenshots uploaded):
+  - [x] Own drawn file icons: folder (with contents), Word, PDF, Recycle Bin, music, zip, Notepad
+  - [x] Labels 12px white with soft shadow; hover and selected highlight box
+  - [x] Fluent UI System Icons for title bar, taskbar, Start menu
+  - [x] Windows: 8px corners, light border, layered shadow, Mica blur, 32px title bar
+  - [x] Taskbar: acrylic, centred icons, underline on open apps, hover highlight
+  - [x] Font stack Segoe UI Variable / Segoe UI / Inter / system-ui
+  - [x] Own Start logo (not the Windows logo), also as the tab icon
+  - [x] Photos: real-looking picture thumbnails
+- Phone: lift your own fighter with a finger and toss it back:
+  - [x] Pick-up, floating pose, flick to toss; hold limit, rest time, toss cap
+  - [ ] Try on a real phone with the camera on (waits on user testing)
+- Stick figure animation (visual only):
+  - [x] Elbows and knees, blended poses: idle, run, crouch, jump, fall, land, flinch, tumble
+  - [x] Backflip on the second jump, sent to the other screen (`flipT`)
+  - [x] Attack and lifted poses in the same system
+- Random power-ups (Turbo Boots, Firewall, Overclock, Antivirus, Ctrl+Z):
+  - [x] Rules, spawning by turns, pick-up and hand-over, buffs, drawing, status list, tests
+  - [x] Browser check: spawn by turns, pick-up on own screen, status bar, buff running out
+  - [ ] Not tried in a browser: taking a power-up on the other screen, Firewall reflect, Ctrl+Z (covered by rule tests)
+- AR tracking is slow and laggy when the phone moves (Atlas):
+  - [x] Four larger corner squares per screen, all solved as one target; search moved off the drawing thread; fit carried along the phone's motion
+  - [ ] Judge speed and steadiness on a real phone (waits on user testing)
+- Uploaded document "Paint drawings become real objects that behave" (Sebastian): read and build after the AR tracking work
+- Equippable weapons (hammer, sword, bow):
+  - [x] Typing hammer / sword / bow in Notepad makes that weapon; a Paint drawing is recognised as one
+  - [x] F with the weapon in hand: hammer = heavy swing, sword = fast swing, bow = arrow
+  - [x] Drawing on the phone (controller draws a weapon for its fighter)
+- Requested 2026-12-02 (after the weapons):
+  - [x] Mini-window in the top right showing where your fighter is when it has left your own screen; resizable to a larger window
+  - [x] Command Prompt in the taskbar: typed commands such as `rm -rf` and `cat` (spawns a cat that spews random words)
+  - [x] Enter exports the Paint drawing / drops the Notepad text
+- Windows: resizing and a second floor (requested 2026-12-02):
+  - [x] Resize from all 4 edges and 4 corners, min 200×130, max the player's own screen; riders stay on
+  - [x] Inner floor 10px above each window's bottom; S on the roof drops inside; out by the roof or the sides
+  - [x] Faint fighter when inside a window that is behind another; items land on the inner floor
+  - [x] Shake for 0.4s before closing or dropping an occupied window; a dropped window carries the fighter inside
+- [x] Bug: hand-drawn hammer (box on a line), sword (cross: long vertical, short horizontal) and bow (curve with a line joining its ends) are not recognised
+- [x] Map in the top right always visible (both screens at home, close-up when away)
+- Playable games in the Games folder (two documents, 2026-12-02):
+  - [x] Shared base: game windows fighters walk inside, synced state, pickups with a power, punches reach games, min 360×260
+  - [x] Solitaire and Pinball
+  - [x] Minesweeper, Snake, Block Drop and Breakout
+  - [x] Tests for the rules named in the documents; browser check that all six open, draw and take the mouse in a two-laptop match
+  - [ ] Not tried in a browser: a fighter walking inside a game, pickups in use, the rival's view of a game (covered by rule tests; waits on a play test)
+- More than two players (Atlas, 2026-12-02): a new player joining the room is registered in the top panel (lives and percentages), moves without lag or glitches, and the game copes with many players at once
+  - [x] Answered: each extra player uses their own laptop, optionally with their own phone for AR and control
+  - [x] Answered: 16 or more must be possible but is rare; focus on working well up to 8
+  - [x] Answered: every laptop adds its own desktop to the row
+  - [x] Built: every laptop gets the next free seat and its own screen in the row; all players listed in the top panel; lighter sending and fighters led between messages; last one standing wins
+  - [x] Browser check with three laptops: seats 1 to 3, three players listed on each, a lost life seen by the others, one leaving and a new one taking the free seat
+  - [x] Browser check: a phone in a room of three lists three fighters and steers only the one it picked
+  - [ ] Not tried: more than three laptops at once, real network lag, the phone camera with three screens (waits on a play test)
+- [x] Shift builds a quick platform slightly under the fighter to catch a fall, 3 uses per life (Atlas, 2026-12-02)
+- Overlay mode for the desktop app (Sebastian's document, 2026-12-02) — dropped (stays a browser simulation):
+  - [x] dropped (stays a browser simulation): /overlay (create / join card) and /overlay/$code (same match, see-through page, no wallpaper, taskbar, icons or README)
+  - [x] dropped (stays a browser simulation): Floating launcher (File Explorer, Paint, Notepad, Games), draggable
+  - [x] dropped (stays a browser simulation): Bridge (`window.desktopBridge`, version 1) with fallback to today's desktop when it is missing
+  - [x] dropped (stays a browser simulation): Real windows as unbreakable platforms (kind "real"); riders move with them; sent to the others as `rw`
+  - [x] dropped (stays a browser simulation): Play / desktop mode, Pause and Quit buttons, one-time tip
+  - [x] dropped (stays a browser simulation): AGENTS.md rule about desktop/, and the tests named in the document
+  - [x] dropped (stays a browser simulation): Try inside the real desktop app (waits on the shell; checked here with a stand-in bridge in a browser)
+- Overlay in the real desktop app (Sebastian, 2026-12-02, with a screenshot from the Mac) — dropped (stays a browser simulation):
+  - [x] dropped (stays a browser simulation): "I can't open any new windows when running the overlay": game windows open from the launcher with a stand-in shell; real windows need click-through (next line)
+  - [x] dropped (stays a browser simulation): Click-through (bridge v2): `setInteractive(true/false)` as the pointer enters and leaves game things; stay on while dragging; off after load; nothing on a version 1 bridge
+  - [x] dropped (stays a browser simulation): "Nothing has collision": the fighter started on a pad hanging in front of a window and fell through; it is now put on a real window when the first window list arrives
+  - [x] dropped (stays a browser simulation): Real windows hold a fighter on their top and on a floor inside, 10px above the bottom edge (Sebastian's answer)
+  - [x] dropped (stays a browser simulation): Try click-through and the starting spot inside the real desktop app (waits on the shell with `setInteractive`)
+- [x] Map in the top right: a more accurate, realistic picture of the screens instead of dark blocks (Atlas, 2026-12-02, with a screenshot)
+
+- [x] Checked in a two-laptop match, at home and on the other screen: the map shows wallpaper, windows with their contents, icons and taskbar; the flat grey look was the version before. Was: Map still looks extremely basic (Atlas, 2026-12-02, screenshot: "You are on screen 2" shows a flat dark field with grey blocks): find out why the realistic map is not what shows, and fix
+- [x] Starting desktop: an island of four windows open at the start (Documents, holiday.png, README.txt, notes.txt) (Sebastian, 2026-12-02)
+- Mac players get a Mac desktop, Windows players a Windows desktop (Sebastian's document, 2026-12-02):
+  - [x] Pick the skin: detect the system, manual switch in the Start / Mac menu saved on the laptop, skin sent to the others (map, phone view, AR)
+  - [x] Same level in both skins (test: identical item boxes)
+  - [x] Mac skin: menu bar with HUD, Dock with magnify and dots, traffic-light windows, Finder / TextEdit / Sketchpad / Trash / .app, Mac folders and file icons, launcher menu, Mac labels and notifications, Mac font stack; all art our own
+  - [x] Items keep their origin (`os` on the item): drawn in their own style everywhere; foreign file opens in the local app with a "from Mac" / "from Windows" tag
+  - [x] Cross-system jokes: .exe on a Mac screen and .app on a Windows screen show a "can't be opened" alert window; breaking still explodes
+  - [x] Bin and Trash take items from both systems
+  - [x] Tests: detection and switch, identical boxes, os survives throw / hand-off / storage, foreign file tag, the two alerts
+  - [ ] Not tried in a running match: an item thrown onto the other system's screen, the two alert windows, the phone view of a Mac screen (rule tests cover the first two)
