@@ -1,0 +1,55 @@
+{
+  "name": "desktopwars-desktop",
+  "productName": "Desktopwars",
+  "version": "0.1.0",
+  "description": "Desktop overlay for Desktopwars: the stick figures fight on your real desktop, using your real windows as platforms.",
+  "main": "src/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dev": "cross-env DESKTOPWARS_DEVTOOLS=1 electron .",
+    "test": "node --test",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "get-windows": "^10.0.0"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "app.lovable.desktopwars",
+    "productName": "Desktopwars",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/get-windows/**"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.games",
+      "identity": null
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true
+    }
+  }
+}
